@@ -1,22 +1,42 @@
-<img src="https://raw.githubusercontent.com/IsaiahAnson/rot-radar-minimap/main/assets/banner.svg" width="100%" alt="Rot Radar Minimap, a Grain Rot mod by Mentalize. A live minimap of the dungeon you're in. M to toggle, Works as host or client, UE4SS.">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/IsaiahAnson/RotRadarMinimap/main/assets/banner.svg" width="100%" alt="Rot Radar Minimap, a Grain Rot mod by Mentalize. A live minimap of the dungeon you're in. M to toggle, Works as host or client, UE4SS." />
+</p>
 
-<a href="https://thunderstore.io/c/grain-rot/p/Mentalize/RotRadarMinimap/"><img src="https://raw.githubusercontent.com/IsaiahAnson/rot-radar-minimap/stats/downloads.svg" width="100%" alt="Download count and latest version on Thunderstore. Get it on Thunderstore."></a>
+<h1 align="center">Rot Radar Minimap</h1>
 
-**R.E.P.O.-style toggleable minimap for Grain Rot.**
+<p align="center">
+  <strong>Live, toggleable R.E.P.O.-style minimap of the generated dungeon in Grain Rot, auto-oriented to the spawn elevator.</strong>
+</p>
 
-Grain Rot gives you one map on a table back at the elevator. Rot Radar draws
-a live, floating minimap on your screen instead: rooms and corridors of the
-actual generated dungeon, the spawn elevator marked in green, your position
-and facing as an arrow, and your teammates as squares in their own player
-colors.
+<p align="center">
+  <img alt="Game" src="https://img.shields.io/badge/Game-Grain%20Rot%20(UE%205.7)-0f766e?style=flat-square" />
+  <img alt="Framework" src="https://img.shields.io/badge/Framework-UE4SS%20Lua-1e3a5f?style=flat-square" />
+  <img alt="Multiplayer" src="https://img.shields.io/badge/Multiplayer-Host%20%2F%20Client-10b981?style=flat-square" />
+  <a href="https://thunderstore.io/c/grain-rot/p/Mentalize/RotRadarMinimap/"><img alt="Thunderstore" src="https://img.shields.io/thunderstore/v/Mentalize/RotRadarMinimap?style=flat-square&label=Thunderstore&color=0f766e" /></a>
+  <a href="https://github.com/IsaiahAnson/RotRadarMinimap/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-All%20Rights%20Reserved-d97706?style=flat-square" /></a>
+  <br />
+  <img alt="Lua" src="https://img.shields.io/badge/lua-%232C2D72.svg?style=flat-square&logo=lua&logoColor=white" />
+  <img alt="Unreal Engine" src="https://img.shields.io/badge/unrealengine-%23313131.svg?style=flat-square&logo=unrealengine&logoColor=white" />
+  <img alt="Steam" src="https://img.shields.io/badge/steam-%23000000.svg?style=flat-square&logo=steam&logoColor=white" />
+  <a href="https://github.com/IsaiahAnson/RotRadarMinimap"><img alt="GitHub" src="https://img.shields.io/badge/github-%23121011.svg?style=flat-square&logo=github&logoColor=white" /></a>
+</p>
 
-The whole map auto-rotates so the spawn elevator's opening faces up — the
-direction you walked out of it is always "up" on the map, every run.
+<p align="center">
+  <a href="https://thunderstore.io/c/grain-rot/p/Mentalize/RotRadarMinimap/"><img src="https://raw.githubusercontent.com/IsaiahAnson/RotRadarMinimap/stats/downloads.svg" width="100%" alt="Download count and latest version on Thunderstore. Get it on Thunderstore." /></a>
+</p>
+
+---
+
+**R.E.P.O.-style toggleable minimap for Grain Rot.** Grain Rot gives you one map on a table back at the elevator. **Rot Radar Minimap** draws a live, floating minimap on your screen instead: rooms and corridors of the actual generated dungeon, the spawn elevator marked in green, your position and facing as an arrow, and your teammates as squares in their own player colors.
+
+The whole map auto-rotates so the spawn elevator's opening faces up — the direction you walked out of it is always "up" on the map, every run.
+
+---
 
 ## Controls
 
 | Key | Action |
-|---|---|
+| --- | --- |
 | **M** | Toggle the minimap |
 | **+ / -** | Resize (numpad or the keys left of Backspace) |
 | **Home / End / Delete / Insert** | Nudge map position on screen |
@@ -25,52 +45,53 @@ direction you walked out of it is always "up" on the map, every run.
 | **F3** | Hide approximate (boxed) rooms |
 | **F4** | Draw in the dungeon's native orientation |
 
-## Installation (manual)
+---
 
-1. Install [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) — an
-   **experimental** build (v3.0.1-1021 or newer) — into
-   `Grain Rot\Helden\Binaries\Win64\`.
-2. Copy this package's `UE4SS_Signatures` folder into the `ue4ss` folder
-   (next to `UE4SS.dll`). **Required** — without these signature files UE4SS
-   crashes at startup on this game's engine version (UE 5.7).
+## Installation (Manual)
+
+1. Install [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) — an **experimental** build (`v3.0.1-1021` or newer) — into `Grain Rot\Helden\Binaries\Win64\`.
+2. Copy this package's `UE4SS_Signatures` folder into the `ue4ss` folder (next to `UE4SS.dll`). **Required** — without these signature files UE4SS crashes at startup on this game's engine version (UE 5.7).
 3. Copy `Mods\MiniMap` into `ue4ss\Mods\`.
 
 The included `enabled.txt` activates the mod — no `mods.txt` editing needed.
 
+---
+
 ## Multiplayer
 
-Works as **host or joining client** — the map is built from replicated
-dungeon data, so you get the real layout either way. Purely visual and
-local: friends don't need the mod, and nothing in the game files is
-modified.
+Works as **host or joining client** — the map is built from replicated dungeon data, so you get the real layout either way. Purely visual and local: friends don't need the mod, and nothing in the game files is modified.
 
-## How it works
+---
 
-- The map is self-rendered from the dungeon generator's own room grid
-  (rooms, corridors, and attached sub-dungeon actors), not from a texture —
-  one pooled UMG image per room rect, seams inset so the layout reads
-  clearly.
-- Rooms that only report a bounding box (no per-tile data) are drawn as a
-  dim mid-tone "hint" layer; they're real rooms, just imprecise.
-- The active run is identified via the game's replicated current-run state,
-  and per-run data resets on the run seed changing — the dungeon actor
-  itself is reused between runs.
-- Per-frame work rides a hook on the player's animation update; there are no
-  timers and no key-state APIs (both crash this UE4SS/UE 5.7 combination).
+## How It Works
+
+- **Self-Rendered Dungeon Grid:** The map is self-rendered from the dungeon generator's own room grid (rooms, corridors, and attached sub-dungeon actors), not from a texture — one pooled UMG image per room rect, seams inset so the layout reads clearly.
+- **Approximate Room Hints:** Rooms that only report a bounding box (no per-tile data) are drawn as a dim mid-tone "hint" layer; they're real rooms, just imprecise.
+- **Run-Seed Tracking:** The active run is identified via the game's replicated current-run state, and per-run data resets on the run seed changing — the dungeon actor itself is reused between runs.
+- **Safe Frame Loop:** Per-frame work rides a hook on the player's animation update; there are no timers and no key-state APIs (both crash this UE4SS/UE 5.7 combination).
+
+---
 
 ## Tuning
 
-Colors, sizes, and layout knobs live at the top of
-`Mods/MiniMap/Scripts/main.lua`. UE4SS hot reload (Ctrl+R, only while idle —
-never during a level transition) applies changes without restarting.
+Colors, sizes, and layout knobs live at the top of `Mods/MiniMap/Scripts/main.lua`. UE4SS hot reload (`Ctrl+R`, only while idle — never during a level transition) applies changes without restarting.
+
+---
 
 ## Credits
 
-Runs on [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS). Signature fixes
-from UE4SS issue #1228.
+- **Mod Loader:** Runs on [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS).
+- **UE 5.7 AOB Signatures:** Signature fixes from [UE4SS issue #1228](https://github.com/UE4SS-RE/RE-UE4SS/issues/1228).
+
+---
 
 ## License
 
-Copyright (c) 2026 Isaiah Anson. All rights reserved. You may use the released software for
-personal, non-commercial use; copying, modifying or redistributing it requires written
-permission. See [LICENSE](LICENSE).
+All rights reserved — see [`LICENSE`](https://github.com/IsaiahAnson/RotRadarMinimap/blob/main/LICENSE).
+
+- **Permitted:** View the source code, and download, install, and use the released software for your own personal, non-commercial use.
+- **Not Permitted:** Copying, modifying, merging, publishing, redistributing, re-uploading, sublicensing, or selling this software or any portion of it (in source or compiled form, including as part of another project, mod pack, or service) without prior written permission from the copyright holder.
+
+For permission requests, contact Isaiah Anson through GitHub (`@IsaiahAnson`).
+
+`Copyright (c) 2026 Isaiah Anson. All rights reserved.`
